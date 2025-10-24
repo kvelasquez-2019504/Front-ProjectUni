@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
     txt_prompt.value = "";
     response_ia.classList.add("hidden");
     btn_clear.setAttribute("disabled", "true");
+    txt_prompt.removeAttribute("readonly");
   }
 
 
@@ -115,6 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
   async function sendPrompt(data) {
     try {
       loader_chat.classList.remove("hidden");
+      btn_send.disabled = true;
       const response = await api.postPrompt(data);
       extractConstructBlock(response.content);
 
@@ -128,10 +130,11 @@ document.addEventListener("DOMContentLoaded", function () {
         
       });
       response_ia.classList.remove("hidden");
-      btn_send.disabled = true;
       btn_clear.removeAttribute("disabled");
+      txt_prompt.setAttribute("readonly", "true");
     } catch (error) {
       console.error("Error sending prompt:", error);
+      btn_send.removeAttribute("disabled");
     } finally {
       loader_chat.classList.add("hidden");
     }

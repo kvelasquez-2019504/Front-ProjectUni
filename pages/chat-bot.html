@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROJECT UNI</title>
+    <title>ChatBot</title>
     <link rel="stylesheet" href="../css/index.css">
     <link rel="stylesheet" href="../css/chat-bot.css">
     <script src="../api/api.js"></script>
@@ -13,31 +13,33 @@
     <header>
         <div class="container">
             <ul class="!mx-3">
-                <li><a href="#about">Euclides</a></li>
-                <li><a href="#about">Dijkstra</a></li>
+                <li><a href="./euclides.html">Euclides</a></li>
+                <li><a href="./dijkstra.html">Dijkstra</a></li>
                 <li><a href="/pages/chat-bot.html">ChatBot</a></li>
             </ul>
         </div>
     </header>
     <main class="container bg-gray-600 flex flex-row h-full !p-3 min-h-[calc(100dvh-70px)] gap-3 ">
-            <div class="h-full min-w-80 min-xl:w-1/4 outline-none">
-                <form id="chat-form" class="flex flex-col gap-6 h-[calc(100dvh-250px)] outline-none">
-                    <textarea name="prompt" id="txt-prompt" class="flex-1 text-white min-h-full h-full !p-3 bg-gray-800 rounded-md placeholder-gray-200 outline-none resize-none"
-                        placeholder="Ingrese el problema a evaluar"></textarea>
-                    <button id="send-btn" type="button" class="bg-blue-500 text-white !py-2 px-4 text-2xl rounded-md hover:bg-blue-600 hover:cursor-pointer disabled:opacity-50 disabled:hover:bg-blue-500">Enviar</button>
-                    <button id="clear-btn" type="button" class="bg-red-500 text-white !py-2 px-4 text-2xl rounded-md hover:bg-red-600 disabled:opacity-50 
-                    disabled:hover:bg-red-500 hover:cursor-pointer" disabled="true">Limpiar</button>
-                </form>
-            </div>
-            <div class="h-full w-full max-w-3/4 flex items-center outline-none" id="chat-box">
-                <div class="flex flex-col bg-gray-800 gap-4 my-auto p-6 min-h-[calc(100dvh-95px)] w-full rounded-md 
-                 overflow-y-auto max-h-[calc(100dvh-95px)]" 
-                id="messages-container">
-                    <div class="text-white border-2 border-gray-700 rounded-md !m-1 hidden !p-2" id="response-ia">
-                        
-                    </div>
-                    <div class="loader-chat hidden" id="loader-chat"></div>
+        <div class="h-full min-w-80 min-xl:w-1/4 outline-none">
+            <form id="chat-form" class="flex flex-col gap-6 h-[calc(100dvh-250px)] outline-none">
+                <textarea name="prompt" id="txt-prompt" class="flex-1 text-white min-h-full h-full !p-3 bg-gray-800 rounded-md placeholder-gray-200 outline-none resize-none"
+                    placeholder="🚀 Tu asistente de algoritmos está listo. ¡Pregunta lo que quieras!
+📚 Menciona temas específicos de forma concisa"></textarea>
+                <button id="send-btn" type="button" class="bg-blue-500 text-white !py-2 px-4 text-2xl rounded-md hover:bg-blue-600 hover:cursor-pointer disabled:opacity-50 disabled:hover:bg-blue-500">
+                    Consultar
+                </button>
+                <button id="clear-btn" type="button" class="bg-red-500 text-white !py-2 px-4 text-2xl rounded-md hover:bg-red-600 disabled:opacity-50 disabled:hover:bg-red-500 hover:cursor-pointer" disabled="true">
+                    Nuevo Chat
+                </button>
+            </form>
+        </div>
+        <div class="h-full w-full max-w-3/4 flex items-center outline-none" id="chat-box">
+            <div class="flex w-full flex-col bg-gray-800 gap-4 my-auto p-6 min-h-[calc(100dvh-95px)] w-full rounded-md overflow-y-auto max-h-[calc(100dvh-95px)]" 
+            id="messages-container">
+                <div class="text-white border-2 border-gray-700 rounded-md !m-1 hidden !p-2" id="response-ia">
+                    
                 </div>
+                <div class="loader-chat hidden" id="loader-chat"></div>
             </div>
         </div>
     </main>

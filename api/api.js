@@ -22,6 +22,7 @@ class API {
         });
     }
 
+    ///!--- POST EUCLIDES ---!///
     async postEuclides(body) {
         // $.ajax devuelve un jqXHR que es thenable (Promise-like)
         const data ={
@@ -34,6 +35,28 @@ class API {
             contentType: 'application/json',
             dataType: 'json',
             data: JSON.stringify(data)
+        });
+    }
+
+    // !! -- AUTHENTICATION -- !!
+    async login(credentials) {
+        return $.ajax({
+            url: `${API.BASE_URL}/person/auth`,
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(credentials)
+        });
+    }
+
+    async register(userInfo) {
+        return $.ajax({
+            url: `${API.BASE_URL}/person/register`,
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(userInfo),
+            success: function(response) {
+                return response;
+            },
         });
     }
 }
