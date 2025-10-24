@@ -87,3 +87,15 @@ header ul li>a:hover{
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+#logout-btn{
+    height: 35px;
+    width: 35px;
+    padding:2px !important
+}
+
+#logout-btn svg {
+    height: 100%;
+    width: 100%;
+    color:white;
+}

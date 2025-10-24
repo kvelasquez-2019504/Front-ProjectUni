@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
     const api = new API();
-
     //Forms
     const login_form = document.getElementById("login-form");
     const register_form = document.getElementById("register-form");
@@ -40,11 +39,12 @@ document.addEventListener("DOMContentLoaded", function() {
         showLoad();
         try{
             const response = await api.login(data);
+            sessionStorage.setItem("idPerson", response.idPerson);
             if (response ) {
                 Swal.fire({
                     icon: 'success',
                     title: 'Inicio de sesión exitoso',
-                    text:" Bienvenido",
+                    text:"Bienvenido",
                 }).then((val) => {
                     if(val.isConfirmed){
                         window.location.href = "./pages/chat-bot.html";
@@ -134,6 +134,51 @@ document.addEventListener("DOMContentLoaded", function() {
                 } else btn_create_account.setAttribute("disabled", true);
                 break;
         }
+    });
+
+    async function createUser(data) {
+        showLoad();
+        try{
+            const response = await api.register(data);
+            sessionStorage.setItem("idPerson", response.idPerson);
+            if (response ) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Registro exitoso',
+                    text:"Bienvenido a la plataforma",
+                }).then((val) => {
+                    if(val.isConfirmed){
+                        window.location.href = "./pages/chat-bot.html";
+                    }
+                });
+            }
+        }catch (error){
+            switch(error.status){
+                case 400:
+                    if(error.responseText !== ""){
+                        Swal.fire({
+                            icon: 'error',
+                            title: error.responseText || 'Credenciales incorrectas',
+                        })
+                    }else{
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'El usuario no existe',
+                            confirmButtonText: 'Aceptar'
+                        });
+                    }
+                    break;
+                
+            }
+        }finally{
+            hideLoad();
+        }
+    }
+
+    btn_create_account.addEventListener("click", async function(event) {
+        event.preventDefault();
+        let [username, email, password] = getValues("register-form");
+        createUser({ ...username, ...email, ...password });
     });
 
     btn_register.addEventListener("click", function(event) {
