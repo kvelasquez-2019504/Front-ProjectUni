@@ -23,14 +23,9 @@ class API {
     }
 
     ///!--- POST EUCLIDES ---!///
-    async postEuclides(body) {
-        // $.ajax devuelve un jqXHR que es thenable (Promise-like)
-        const data ={
-            ...body,
-            idPerson:"68f6a56c4a83210852e021a5"
-        }
+    async postEuclides(data) {
         return $.ajax({
-            url: `${BASE_URL}/euclides/`,
+            url: `${API.BASE_URL}/euclides/`,
             method: 'POST',
             contentType: 'application/json',
             dataType: 'json',

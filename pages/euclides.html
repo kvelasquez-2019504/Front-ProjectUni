@@ -33,44 +33,67 @@
         </div>
     </header>
     <main class="container bg-gray-600 flex flex-row h-full !p-3 min-h-[calc(100dvh-70px)] gap-3 ">
-        <div class="h-full min-w-80 min-xl:w-1/4 outline-none">
-            <input type="text" id="value">
-            <button type="button" id="add-value">Agregar</button>
-            <textarea class=""placeholder="" id="list-values-numbers"></textarea>
-            <div>
-                <ul>
-                    <li>
-                        <input type="checkbox" name="list-values" id="value-1" value="1">
-                        <label for="value-1">36</label>
-                    </li>
-                    <li>
-                        <input type="checkbox" name="list-values" id="value-2" value="2">
-                        <label for="value-2">64</label>
-                    </li>
-                    <li>
-                        <input type="checkbox" name="list-values" id="value-3" value="3">
-                        <label for="value-3">48</label>
-                    </li>
-                </ul>
-                <button>Eliminar seleccionados</button>
-                <button>Vaciar lista</button>
+        <div class="h-full min-w-80 min-xl:w-1/4 outline-none flex flex-col gap-4">
+            <div class="bg-gray-800 !p-4 rounded-md flex flex-col gap-2">
+                <label for="value" class="text-white text-lg font-semibold mb-2 block">Agregar Valores</label>
+                <input type="text" id="value" 
+                    class="w-full !p-3 bg-gray-700 text-white rounded-md outline-none border-2 border-gray-600 focus:border-blue-500text-2xl font-bold !mb-4"
+                    placeholder="Ej: 25,36,15 o un solo valor">
+                <button type="button" id="add-value" 
+                    class="w-full bg-blue-500 text-white !py-2 px-4 rounded-md hover:bg-blue-600 hover:cursor-pointer">
+                    Agregar
+                </button>
             </div>
-            <button id="calculate-btn" class="">Calcular MCD</button>
-        </div>
-        <div class="h-full w-full max-w-3/4 flex items-center outline-none" id="chat-box">
-            <div class="flex w-full flex-col bg-gray-800 gap-4 my-auto p-6 min-h-[calc(100dvh-95px)] w-full rounded-md overflow-y-auto max-h-[calc(100dvh-95px)]" 
-            id="messages-container">
-                <div class="text-white border-2 border-gray-700 rounded-md !m-1 !p-2" id="response-ia">
-                    
+            
+            <div class="bg-gray-800 !p-4 rounded-md flex-1">
+                <label for="list-values-numbers" class="text-white text-lg font-semibold !mb-2 block">Vista de Valores</label>
+                <textarea 
+                    class="w-full !p-3 bg-gray-700 text-white rounded-md outline-none border-2 border-gray-600 resize-none h-24" 
+                    placeholder="Los valores aparecerán aquí" 
+                    id="list-values-numbers"
+                    readonly></textarea>
+                
+                <div class="container-list-values flex flex-col gap-2">
+                    <label class="text-white text-lg font-semibold mb-2 block">Lista de Valores</label>
+                    <ul id="list-values" class="bg-gray-700 !p-3 rounded-md mb-3 max-h-48 overflow-y-auto">
+                        <!-- Los valores se agregarán dinámicamente aquí -->
+                    </ul>
+                    <div class="flex gap-2 mb-3">
+                        <button id="delete-selected-btn" 
+                            class="flex-1 bg-orange-500 text-white !py-2 !px-4 rounded-md hover:bg-orange-600 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-500">
+                            Eliminar seleccionados
+                        </button>
+                        <button id="clear-all-btn" 
+                            class="flex-1 bg-red-500 text-white !py-2 !px-4 rounded-md hover:bg-red-600 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-red-500">
+                            Vaciar lista
+                        </button>
+                    </div>
                 </div>
-                <div class="loader-chat hidden" id="loader-chat"></div>
+            </div>
+            
+            <button id="calculate-btn" 
+                class="bg-green-500 text-white !py-3 !px-4 text-xl font-bold rounded-md hover:bg-green-600 hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-green-500">
+                🧮 Calcular MCD
+            </button>
+        </div>
+        <div class="h-full w-full max-w-3/4 flex items-center outline-none overflow-auto" id="result-box">
+            <div class="flex flex-col bg-gray-800 gap-4 !my-auto !p-2 min-h-[calc(100dvh-95px)] w-full rounded-md overflow-y-auto h-full" 
+            id="result-container">
+                <div class="text-white text-center overflow-auto" id="response-euclides">
+                    <h2 class="text-2xl font-bold !mb-2">Resultado del Algoritmo de Euclides</h2>
+                    <p class="text-gray-400">Agrega al menos 2 valores y presiona "Calcular MCD"</p>
+                </div>
+                <div class="loader-chat hidden" id="loader-euclides"></div>
             </div>
         </div>
-    </main>
+    </main>    
+    <div class="container-loader hidden">
+        <div class="loader"></div>
+    </div>
     <script src="https://code.jquery.com/jquery-3.7.1.js"
         integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="../js/euclides-bot.js"></script>
+    <script src="../js/euclides.js"></script>
 </body>
 
 </html>
