@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if(!idPerson){
             window.location.href = "/index.html";
         }
+        return idPerson;
     }
 
     validateIdPerson();
@@ -21,6 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const api = new API();
 
     const listElements = [];
+    const listChatStages=[]
 
     const btn_send = document.getElementById("send-btn");
     const btn_clear = document.getElementById("clear-btn");
@@ -38,6 +40,16 @@ document.addEventListener("DOMContentLoaded", function () {
         data.prompt = value;
       });
       return data;
+    }
+    
+
+    const loader = document.querySelector(".container-loader");
+
+    function showLoad(){
+        loader.classList.remove("hidden");
+    }
+    function hideLoad(){
+        loader.classList.add("hidden");
     }
 
     function clearAll(){
@@ -120,6 +132,11 @@ document.addEventListener("DOMContentLoaded", function () {
           jsonPart=jsonPart.split(`{"titulo":"`).filter(Boolean);
           for(let stringsElements of jsonPart){
             stringsElements = sanitizerText(stringsElements);
+            let object = {
+              description: "",
+            }
+            object.description = stringsElements;
+            listChatStages.push(object);
             stringsElements = stringsElements.split(`html`);
             console.log(stringsElements);
             listElements.push(stringsElements);
@@ -174,9 +191,33 @@ document.addEventListener("DOMContentLoaded", function () {
       sendPrompt(data);
     });
 
+    async function savePrompt() {
+      showLoad();
+      try {
+        const response = await api.savePrompt({listChatStages, idPerson: validateIdPerson()});
+        btn_send.removeAttribute("disabled");
+        Swal.fire({
+          icon: "success",
+          title: "Éxito",
+          text: "Prompts guardados correctamente.",
+          confirmButtonText: "Aceptar",
+        });
+        
+        clearAll();
+      } catch (error) {
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: "Hubo un error al guardar los prompts.",
+          confirmButtonText: "Aceptar",
+        })
+      }finally {
+        hideLoad();
+      }
+    }
+
     btn_clear.addEventListener("click", function (e) {
       e.preventDefault();
-      clearAll();
-      btn_send.removeAttribute("disabled");
+      savePrompt();
     });
 });

@@ -1,0 +1,15 @@
+#response-euclides table td{
+    min-width: 25px;
+    min-height: 20px;
+    background-color: white;
+    color: black;
+}
+
+#response-euclides table th{
+    background-color: #154d7a;
+}
+
+.section-euclides{
+    overflow-y: auto;
+    padding-bottom:15px;
+}

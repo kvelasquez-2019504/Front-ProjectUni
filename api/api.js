@@ -8,7 +8,25 @@ class API {
     ///!--- POST PROMPT IA RESOLVER ---!///
     async postPrompt(data) {
         return $.ajax({
-            url: `${API.BASE_URL}/ia/resolver`,
+            url: `${API.BASE_URL}/ia/consult`,
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(data),
+            success: function(response) {
+                return response;
+            },
+            error: function({xhr, status, error}) {
+                console.error("Error occurred:", error);
+                throw new Error("API request failed");
+            }
+        });
+    }
+
+
+    ///!--- SAVE PROMPT IA ---!///
+    async savePrompt(data) {
+        return $.ajax({
+            url: `${API.BASE_URL}/ia/save`,
             method: "POST",
             contentType: "application/json",
             data: JSON.stringify(data),
@@ -54,4 +72,6 @@ class API {
             },
         });
     }
+
+
 }
